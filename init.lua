@@ -768,6 +768,11 @@ do
     vim.lsp.config(name, server)
     vim.lsp.enable(name)
   end
+
+  -- nil (Nix language server) is installed via Nix (home.packages), not Mason, so it
+  -- stays out of the `servers` table above. nvim-lspconfig ships its config
+  -- (cmd = { 'nil' }, filetypes = { 'nix' }, root = flake.nix/.git) — just enable it.
+  vim.lsp.enable 'nil_ls'
 end
 
 -- ============================================================

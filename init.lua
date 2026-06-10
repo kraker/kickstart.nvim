@@ -112,6 +112,9 @@ do
   --  Experiment for yourself to see if you like it!
   -- vim.o.relativenumber = true
 
+  -- Properly render modern color schemes in the terminal
+  vim.opt.termguicolors = true
+
   -- Enable mouse mode, can be useful for resizing splits for example!
   vim.o.mouse = 'a'
 
@@ -384,11 +387,8 @@ do
   }
 
   -- [[ Colorscheme ]]
-  -- You can easily change to a different colorscheme.
-  -- Change the name of the colorscheme plugin below, and then
-  -- change the command under that to load whatever the name of that colorscheme is.
-  --
-  -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
+  -- If you want to see what colorschemes are already installed, you can use
+  -- `:Telescope colorscheme`.
   vim.pack.add { gh 'folke/tokyonight.nvim' }
   ---@diagnostic disable-next-line: missing-fields
   require('tokyonight').setup {
@@ -396,11 +396,9 @@ do
       comments = { italic = false }, -- Disable italics in comments
     },
   }
-
-  -- Load the colorscheme here.
-  -- Like many other themes, this one has different styles, and you could load
-  -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-  vim.cmd.colorscheme 'tokyonight-night'
+  vim.pack.add { gh 'rebelot/kanagawa.nvim' }
+  vim.pack.add { gh 'EdenEast/nightfox.nvim' }
+  vim.cmd.colorscheme 'nordfox'
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
@@ -694,7 +692,7 @@ do
   local servers = {
     -- clangd = {},
     -- gopls = {},
-    -- pyright = {},
+    pyright = {},
     -- rust_analyzer = {},
     --
     -- Some languages (like typescript) have entire language plugins that can be useful:
@@ -702,6 +700,8 @@ do
     --
     -- But for many setups, the LSP (`ts_ls`) will work just fine
     -- ts_ls = {},
+    nil_ls = {},
+    -- org = {},
 
     stylua = {}, -- Used to format Lua code
 
@@ -768,11 +768,6 @@ do
     vim.lsp.config(name, server)
     vim.lsp.enable(name)
   end
-
-  -- nil (Nix language server) is installed via Nix (home.packages), not Mason, so it
-  -- stays out of the `servers` table above. nvim-lspconfig ships its config
-  -- (cmd = { 'nil' }, filetypes = { 'nix' }, root = flake.nix/.git) — just enable it.
-  vim.lsp.enable 'nil_ls'
 end
 
 -- ============================================================
@@ -807,6 +802,7 @@ do
       --
       -- You can use 'stop_after_first' to run the first available formatter from the list
       -- javascript = { "prettierd", "prettier", stop_after_first = true },
+      nix = { 'nixfmt-rs' },
     },
   }
 
@@ -982,6 +978,24 @@ do
   --
   --  Uncomment the following line and add your plugins to `lua/custom/plugins/*.lua` to get going.
   -- require 'custom.plugins'
+end
+
+-- ============================================================
+-- SECTION 10: ORG-MODE
+-- ============================================================
+do
+  vim.pack.add { gh 'nvim-orgmode/orgmode' }
+  require('orgmode').setup({
+    org_agenda_files = '~/org/**/*',
+    org_default_notes_file = '~/org/refile.org',
+  })
+  -- Experimental LSP support
+  vim.lsp.enable('org')
+
+  -- Try Neorg? Couldn't get this working but didn't want to spend too much time on it...
+  -- vim.pack.add { gh 'nvim-neorg/lua-utils.nvim'}
+  -- vim.pack.add { gh 'nvim-neorg/neorg' }
+  -- require('neorg').setup()
 end
 
 -- The line beneath this is called `modeline`. See `:help modeline`
